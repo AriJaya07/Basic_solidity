@@ -1,0 +1,53 @@
+{
+	"compiler": {
+		"version": "0.8.15+commit.e14f2714"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "aFunction",
+				"outputs": [],
+				"stateMutability": "pure",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/ExampleTyCatch.sol": "WillThorw"
+		},
+		"evmVersion": "london",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/ExampleTyCatch.sol": {
+			"keccak256": "0xaced12dde58362be294f13c33b11b62819bfc4ef04c29fe11cf0473eb08827df",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://4640dcf37d6e5b637c8260ad661ded3baf74a51da542b91016006263fefbc9b4",
+				"dweb:/ipfs/QmWLPxQ3BrRBbACCxaBxfk7XwZy4g89EkYjE3XyczbFjhr"
+			]
+		}
+	},
+	"version": 1
+}

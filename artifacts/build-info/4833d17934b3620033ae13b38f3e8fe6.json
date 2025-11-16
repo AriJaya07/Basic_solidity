@@ -1,0 +1,5041 @@
+{
+	"id": "4833d17934b3620033ae13b38f3e8fe6",
+	"_format": "hh-sol-build-info-1",
+	"solcVersion": "0.6.12",
+	"solcLongVersion": "0.6.12+commit.27d51765",
+	"input": {
+		"language": "Solidity",
+		"sources": {
+			"contracts/ExceptionExample.sol": {
+				"content": "//SPDX-License-Identifier: MIT\n\npragma solidity 0.6.12;\n\ncontract ExceptionExample {\n\n    mapping(address => uint8) public balanceReceived;\n\n    function receiveMoney() public payable {\n        assert(msg.value == uint8(msg.value));\n        balanceReceived[msg.sender] += uint8(msg.value);\n        assert(balanceReceived[msg.sender] >= uint(msg.value));\n    }\n\n    function withdraw(address payable _to, uint8 _amount) public {\n        require(_amount <= balanceReceived[msg.sender], \"Not Enough Funds, aborting\");\n        assert(balanceReceived[msg.sender] >= balanceReceived[msg.sender] - _amount);\n        balanceReceived[msg.sender] -= _amount;\n        _to.transfer(_amount);\n    }\n}"
+			}
+		},
+		"settings": {
+			"optimizer": {
+				"enabled": false,
+				"runs": 200
+			},
+			"outputSelection": {
+				"*": {
+					"": [
+						"ast"
+					],
+					"*": [
+						"abi",
+						"metadata",
+						"devdoc",
+						"userdoc",
+						"storageLayout",
+						"evm.legacyAssembly",
+						"evm.bytecode",
+						"evm.deployedBytecode",
+						"evm.methodIdentifiers",
+						"evm.gasEstimates",
+						"evm.assembly"
+					]
+				}
+			},
+			"remappings": []
+		}
+	},
+	"output": {
+		"contracts": {
+			"contracts/ExceptionExample.sol": {
+				"ExceptionExample": {
+					"abi": [
+						{
+							"inputs": [
+								{
+									"internalType": "address",
+									"name": "",
+									"type": "address"
+								}
+							],
+							"name": "balanceReceived",
+							"outputs": [
+								{
+									"internalType": "uint8",
+									"name": "",
+									"type": "uint8"
+								}
+							],
+							"stateMutability": "view",
+							"type": "function"
+						},
+						{
+							"inputs": [],
+							"name": "receiveMoney",
+							"outputs": [],
+							"stateMutability": "payable",
+							"type": "function"
+						},
+						{
+							"inputs": [
+								{
+									"internalType": "address payable",
+									"name": "_to",
+									"type": "address"
+								},
+								{
+									"internalType": "uint8",
+									"name": "_amount",
+									"type": "uint8"
+								}
+							],
+							"name": "withdraw",
+							"outputs": [],
+							"stateMutability": "nonpayable",
+							"type": "function"
+						}
+					],
+					"devdoc": {
+						"kind": "dev",
+						"methods": {},
+						"version": 1
+					},
+					"evm": {
+						"assembly": "    /* \"contracts/ExceptionExample.sol\":57:687  contract ExceptionExample {... */\n  mstore(0x40, 0x80)\n  callvalue\n  dup1\n  iszero\n  tag_1\n  jumpi\n  0x00\n  dup1\n  revert\ntag_1:\n  pop\n  dataSize(sub_0)\n  dup1\n  dataOffset(sub_0)\n  0x00\n  codecopy\n  0x00\n  return\nstop\n\nsub_0: assembly {\n        /* \"contracts/ExceptionExample.sol\":57:687  contract ExceptionExample {... */\n      mstore(0x40, 0x80)\n      jumpi(tag_1, lt(calldatasize, 0x04))\n      shr(0xe0, calldataload(0x00))\n      dup1\n      0x6d26ec18\n      eq\n      tag_2\n      jumpi\n      dup1\n      0xcc5a02cb\n      eq\n      tag_3\n      jumpi\n      dup1\n      0xd18a42e1\n      eq\n      tag_4\n      jumpi\n    tag_1:\n      0x00\n      dup1\n      revert\n        /* \"contracts/ExceptionExample.sol\":145:359  function receiveMoney() public payable {... */\n    tag_2:\n      tag_5\n      tag_6\n      jump\t// in\n    tag_5:\n      stop\n        /* \"contracts/ExceptionExample.sol\":365:685  function withdraw(address payable _to, uint8 _amount) public {... */\n    tag_3:\n      callvalue\n      dup1\n      iszero\n      tag_7\n      jumpi\n      0x00\n      dup1\n      revert\n    tag_7:\n      pop\n      tag_8\n      0x04\n      dup1\n      calldatasize\n      sub\n      0x40\n      dup2\n      lt\n      iszero\n      tag_9\n      jumpi\n      0x00\n      dup1\n      revert\n    tag_9:\n      dup2\n      add\n      swap1\n      dup1\n      dup1\n      calldataload\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      swap1\n      0x20\n      add\n      swap1\n      swap3\n      swap2\n      swap1\n      dup1\n      calldataload\n      0xff\n      and\n      swap1\n      0x20\n      add\n      swap1\n      swap3\n      swap2\n      swap1\n      pop\n      pop\n      pop\n      tag_10\n      jump\t// in\n    tag_8:\n      stop\n        /* \"contracts/ExceptionExample.sol\":90:138  mapping(address => uint8) public balanceReceived */\n    tag_4:\n      callvalue\n      dup1\n      iszero\n      tag_11\n      jumpi\n      0x00\n      dup1\n      revert\n    tag_11:\n      pop\n      tag_12\n      0x04\n      dup1\n      calldatasize\n      sub\n      0x20\n      dup2\n      lt\n      iszero\n      tag_13\n      jumpi\n      0x00\n      dup1\n      revert\n    tag_13:\n      dup2\n      add\n      swap1\n      dup1\n      dup1\n      calldataload\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      swap1\n      0x20\n      add\n      swap1\n      swap3\n      swap2\n      swap1\n      pop\n      pop\n      pop\n      tag_14\n      jump\t// in\n    tag_12:\n      mload(0x40)\n      dup1\n      dup3\n      0xff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap2\n      pop\n      pop\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      return\n        /* \"contracts/ExceptionExample.sol\":145:359  function receiveMoney() public payable {... */\n    tag_6:\n        /* \"contracts/ExceptionExample.sol\":220:229  msg.value */\n      callvalue\n        /* \"contracts/ExceptionExample.sol\":201:230  msg.value == uint8(msg.value) */\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":201:210  msg.value */\n      callvalue\n        /* \"contracts/ExceptionExample.sol\":201:230  msg.value == uint8(msg.value) */\n      eq\n        /* \"contracts/ExceptionExample.sol\":194:231  assert(msg.value == uint8(msg.value)) */\n      tag_16\n      jumpi\n      invalid\n    tag_16:\n        /* \"contracts/ExceptionExample.sol\":278:287  msg.value */\n      callvalue\n        /* \"contracts/ExceptionExample.sol\":241:256  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":241:268  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":257:267  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":241:268  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n        /* \"contracts/ExceptionExample.sol\":241:288  balanceReceived[msg.sender] += uint8(msg.value) */\n      dup3\n      dup3\n      dup3\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n      add\n      swap3\n      pop\n      0x0100\n      exp\n      dup2\n      sload\n      dup2\n      0xff\n      mul\n      not\n      and\n      swap1\n      dup4\n      0xff\n      and\n      mul\n      or\n      swap1\n      sstore\n      pop\n        /* \"contracts/ExceptionExample.sol\":341:350  msg.value */\n      callvalue\n        /* \"contracts/ExceptionExample.sol\":305:320  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":305:332  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":321:331  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":305:332  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":305:351  balanceReceived[msg.sender] >= uint(msg.value) */\n      0xff\n      and\n      lt\n      iszero\n        /* \"contracts/ExceptionExample.sol\":298:352  assert(balanceReceived[msg.sender] >= uint(msg.value)) */\n      tag_17\n      jumpi\n      invalid\n    tag_17:\n        /* \"contracts/ExceptionExample.sol\":145:359  function receiveMoney() public payable {... */\n      jump\t// out\n        /* \"contracts/ExceptionExample.sol\":365:685  function withdraw(address payable _to, uint8 _amount) public {... */\n    tag_10:\n        /* \"contracts/ExceptionExample.sol\":455:470  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":455:482  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":471:481  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":455:482  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":444:482  _amount <= balanceReceived[msg.sender] */\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":444:451  _amount */\n      dup2\n        /* \"contracts/ExceptionExample.sol\":444:482  _amount <= balanceReceived[msg.sender] */\n      0xff\n      and\n      gt\n      iszero\n        /* \"contracts/ExceptionExample.sol\":436:513  require(_amount <= balanceReceived[msg.sender], \"Not Enough Funds, aborting\") */\n      tag_19\n      jumpi\n      mload(0x40)\n      0x08c379a000000000000000000000000000000000000000000000000000000000\n      dup2\n      mstore\n      0x04\n      add\n      dup1\n      dup1\n      0x20\n      add\n      dup3\n      dup2\n      sub\n      dup3\n      mstore\n      0x1a\n      dup2\n      mstore\n      0x20\n      add\n      dup1\n      0x4e6f7420456e6f7567682046756e64732c2061626f7274696e67000000000000\n      dup2\n      mstore\n      pop\n      0x20\n      add\n      swap2\n      pop\n      pop\n      mload(0x40)\n      dup1\n      swap2\n      sub\n      swap1\n      revert\n    tag_19:\n        /* \"contracts/ExceptionExample.sol\":591:598  _amount */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":561:576  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":561:588  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":577:587  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":561:588  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":561:598  balanceReceived[msg.sender] - _amount */\n      sub\n        /* \"contracts/ExceptionExample.sol\":530:598  balanceReceived[msg.sender] >= balanceReceived[msg.sender] - _amount */\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":530:545  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":530:557  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":546:556  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":530:557  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n        /* \"contracts/ExceptionExample.sol\":530:598  balanceReceived[msg.sender] >= balanceReceived[msg.sender] - _amount */\n      0xff\n      and\n      lt\n      iszero\n        /* \"contracts/ExceptionExample.sol\":523:599  assert(balanceReceived[msg.sender] >= balanceReceived[msg.sender] - _amount) */\n      tag_20\n      jumpi\n      invalid\n    tag_20:\n        /* \"contracts/ExceptionExample.sol\":640:647  _amount */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":609:624  balanceReceived */\n      0x00\n        /* \"contracts/ExceptionExample.sol\":609:636  balanceReceived[msg.sender] */\n      dup1\n        /* \"contracts/ExceptionExample.sol\":625:635  msg.sender */\n      caller\n        /* \"contracts/ExceptionExample.sol\":609:636  balanceReceived[msg.sender] */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n      dup2\n      mstore\n      0x20\n      add\n      swap1\n      dup2\n      mstore\n      0x20\n      add\n      0x00\n      keccak256\n      0x00\n        /* \"contracts/ExceptionExample.sol\":609:647  balanceReceived[msg.sender] -= _amount */\n      dup3\n      dup3\n      dup3\n      swap1\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n      sub\n      swap3\n      pop\n      0x0100\n      exp\n      dup2\n      sload\n      dup2\n      0xff\n      mul\n      not\n      and\n      swap1\n      dup4\n      0xff\n      and\n      mul\n      or\n      swap1\n      sstore\n      pop\n        /* \"contracts/ExceptionExample.sol\":657:660  _to */\n      dup2\n        /* \"contracts/ExceptionExample.sol\":657:669  _to.transfer */\n      0xffffffffffffffffffffffffffffffffffffffff\n      and\n        /* \"contracts/ExceptionExample.sol\":657:678  _to.transfer(_amount) */\n      0x08fc\n        /* \"contracts/ExceptionExample.sol\":670:677  _amount */\n      dup3\n        /* \"contracts/ExceptionExample.sol\":657:678  _to.transfer(_amount) */\n      0xff\n      and\n      swap1\n      dup2\n      iszero\n      mul\n      swap1\n      mload(0x40)\n      0x00\n      mload(0x40)\n      dup1\n      dup4\n      sub\n      dup2\n      dup6\n      dup9\n      dup9\n      call\n      swap4\n      pop\n      pop\n      pop\n      pop\n      iszero\n      dup1\n      iszero\n      tag_22\n      jumpi\n      returndatasize\n      0x00\n      dup1\n      returndatacopy\n      revert(0x00, returndatasize)\n    tag_22:\n      pop\n        /* \"contracts/ExceptionExample.sol\":365:685  function withdraw(address payable _to, uint8 _amount) public {... */\n      pop\n      pop\n      jump\t// out\n        /* \"contracts/ExceptionExample.sol\":90:138  mapping(address => uint8) public balanceReceived */\n    tag_14:\n      mstore(0x20, 0x00)\n      dup1\n      0x00\n      mstore\n      keccak256(0x00, 0x40)\n      0x00\n      swap2\n      pop\n      sload\n      swap1\n      0x0100\n      exp\n      swap1\n      div\n      0xff\n      and\n      dup2\n      jump\t// out\n\n    auxdata: 0xa26469706673582212203bba6d2516dd3a2c7043f61584000678e230d7609f56cf25b76499cf42633e6464736f6c634300060c0033\n}\n",
+						"bytecode": {
+							"linkReferences": {},
+							"object": "608060405234801561001057600080fd5b50610454806100206000396000f3fe6080604052600436106100345760003560e01c80636d26ec1814610039578063cc5a02cb14610043578063d18a42e1146100a1575b600080fd5b610041610109565b005b34801561004f57600080fd5b5061009f6004803603604081101561006657600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803560ff1690602001909291905050506101d8565b005b3480156100ad57600080fd5b506100f0600480360360208110156100c457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506103fe565b604051808260ff16815260200191505060405180910390f35b3460ff16341461011557fe5b346000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282829054906101000a900460ff160192506101000a81548160ff021916908360ff160217905550346000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff1610156101d657fe5b565b6000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff168160ff16111561029f576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601a8152602001807f4e6f7420456e6f7567682046756e64732c2061626f7274696e6700000000000081525060200191505060405180910390fd5b806000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff160360ff166000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff16101561034757fe5b806000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282829054906101000a900460ff160392506101000a81548160ff021916908360ff1602179055508173ffffffffffffffffffffffffffffffffffffffff166108fc8260ff169081150290604051600060405180830381858888f193505050501580156103f9573d6000803e3d6000fd5b505050565b60006020528060005260406000206000915054906101000a900460ff168156fea26469706673582212203bba6d2516dd3a2c7043f61584000678e230d7609f56cf25b76499cf42633e6464736f6c634300060c0033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x454 DUP1 PUSH2 0x20 PUSH1 0x0 CODECOPY PUSH1 0x0 RETURN INVALID PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x34 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x6D26EC18 EQ PUSH2 0x39 JUMPI DUP1 PUSH4 0xCC5A02CB EQ PUSH2 0x43 JUMPI DUP1 PUSH4 0xD18A42E1 EQ PUSH2 0xA1 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x41 PUSH2 0x109 JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x4F JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x9F PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x40 DUP2 LT ISZERO PUSH2 0x66 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 DUP1 CALLDATALOAD PUSH1 0xFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x1D8 JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0xAD JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0xF0 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0xC4 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x3FE JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 PUSH1 0xFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST CALLVALUE PUSH1 0xFF AND CALLVALUE EQ PUSH2 0x115 JUMPI INVALID JUMPDEST CALLVALUE PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 DUP3 DUP3 DUP3 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND ADD SWAP3 POP PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0xFF AND MUL OR SWAP1 SSTORE POP CALLVALUE PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND LT ISZERO PUSH2 0x1D6 JUMPI INVALID JUMPDEST JUMP JUMPDEST PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND DUP2 PUSH1 0xFF AND GT ISZERO PUSH2 0x29F JUMPI PUSH1 0x40 MLOAD PUSH32 0x8C379A000000000000000000000000000000000000000000000000000000000 DUP2 MSTORE PUSH1 0x4 ADD DUP1 DUP1 PUSH1 0x20 ADD DUP3 DUP2 SUB DUP3 MSTORE PUSH1 0x1A DUP2 MSTORE PUSH1 0x20 ADD DUP1 PUSH32 0x4E6F7420456E6F7567682046756E64732C2061626F7274696E67000000000000 DUP2 MSTORE POP PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 REVERT JUMPDEST DUP1 PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SUB PUSH1 0xFF AND PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND LT ISZERO PUSH2 0x347 JUMPI INVALID JUMPDEST DUP1 PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 DUP3 DUP3 DUP3 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SUB SWAP3 POP PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0xFF AND MUL OR SWAP1 SSTORE POP DUP2 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH2 0x8FC DUP3 PUSH1 0xFF AND SWAP1 DUP2 ISZERO MUL SWAP1 PUSH1 0x40 MLOAD PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP9 DUP9 CALL SWAP4 POP POP POP POP ISZERO DUP1 ISZERO PUSH2 0x3F9 JUMPI RETURNDATASIZE PUSH1 0x0 DUP1 RETURNDATACOPY RETURNDATASIZE PUSH1 0x0 REVERT JUMPDEST POP POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 MSTORE DUP1 PUSH1 0x0 MSTORE PUSH1 0x40 PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP2 POP SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND DUP2 JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 EXTCODESIZE 0xBA PUSH14 0x2516DD3A2C7043F61584000678E2 ADDRESS 0xD7 PUSH1 0x9F JUMP 0xCF 0x25 0xB7 PUSH5 0x99CF42633E PUSH5 0x64736F6C63 NUMBER STOP MOD 0xC STOP CALLER ",
+							"sourceMap": "57:630:0:-:0;;;;;;;;;;;;;;;;;;;"
+						},
+						"deployedBytecode": {
+							"immutableReferences": {},
+							"linkReferences": {},
+							"object": "6080604052600436106100345760003560e01c80636d26ec1814610039578063cc5a02cb14610043578063d18a42e1146100a1575b600080fd5b610041610109565b005b34801561004f57600080fd5b5061009f6004803603604081101561006657600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff169060200190929190803560ff1690602001909291905050506101d8565b005b3480156100ad57600080fd5b506100f0600480360360208110156100c457600080fd5b81019080803573ffffffffffffffffffffffffffffffffffffffff1690602001909291905050506103fe565b604051808260ff16815260200191505060405180910390f35b3460ff16341461011557fe5b346000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282829054906101000a900460ff160192506101000a81548160ff021916908360ff160217905550346000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff1610156101d657fe5b565b6000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff168160ff16111561029f576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040180806020018281038252601a8152602001807f4e6f7420456e6f7567682046756e64732c2061626f7274696e6700000000000081525060200191505060405180910390fd5b806000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff160360ff166000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060009054906101000a900460ff1660ff16101561034757fe5b806000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282829054906101000a900460ff160392506101000a81548160ff021916908360ff1602179055508173ffffffffffffffffffffffffffffffffffffffff166108fc8260ff169081150290604051600060405180830381858888f193505050501580156103f9573d6000803e3d6000fd5b505050565b60006020528060005260406000206000915054906101000a900460ff168156fea26469706673582212203bba6d2516dd3a2c7043f61584000678e230d7609f56cf25b76499cf42633e6464736f6c634300060c0033",
+							"opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x4 CALLDATASIZE LT PUSH2 0x34 JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x6D26EC18 EQ PUSH2 0x39 JUMPI DUP1 PUSH4 0xCC5A02CB EQ PUSH2 0x43 JUMPI DUP1 PUSH4 0xD18A42E1 EQ PUSH2 0xA1 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x41 PUSH2 0x109 JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0x4F JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0x9F PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x40 DUP2 LT ISZERO PUSH2 0x66 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 DUP1 CALLDATALOAD PUSH1 0xFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x1D8 JUMP JUMPDEST STOP JUMPDEST CALLVALUE DUP1 ISZERO PUSH2 0xAD JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH2 0xF0 PUSH1 0x4 DUP1 CALLDATASIZE SUB PUSH1 0x20 DUP2 LT ISZERO PUSH2 0xC4 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST DUP2 ADD SWAP1 DUP1 DUP1 CALLDATALOAD PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND SWAP1 PUSH1 0x20 ADD SWAP1 SWAP3 SWAP2 SWAP1 POP POP POP PUSH2 0x3FE JUMP JUMPDEST PUSH1 0x40 MLOAD DUP1 DUP3 PUSH1 0xFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST CALLVALUE PUSH1 0xFF AND CALLVALUE EQ PUSH2 0x115 JUMPI INVALID JUMPDEST CALLVALUE PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 DUP3 DUP3 DUP3 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND ADD SWAP3 POP PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0xFF AND MUL OR SWAP1 SSTORE POP CALLVALUE PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND LT ISZERO PUSH2 0x1D6 JUMPI INVALID JUMPDEST JUMP JUMPDEST PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND DUP2 PUSH1 0xFF AND GT ISZERO PUSH2 0x29F JUMPI PUSH1 0x40 MLOAD PUSH32 0x8C379A000000000000000000000000000000000000000000000000000000000 DUP2 MSTORE PUSH1 0x4 ADD DUP1 DUP1 PUSH1 0x20 ADD DUP3 DUP2 SUB DUP3 MSTORE PUSH1 0x1A DUP2 MSTORE PUSH1 0x20 ADD DUP1 PUSH32 0x4E6F7420456E6F7567682046756E64732C2061626F7274696E67000000000000 DUP2 MSTORE POP PUSH1 0x20 ADD SWAP2 POP POP PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 REVERT JUMPDEST DUP1 PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SUB PUSH1 0xFF AND PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND PUSH1 0xFF AND LT ISZERO PUSH2 0x347 JUMPI INVALID JUMPDEST DUP1 PUSH1 0x0 DUP1 CALLER PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND DUP2 MSTORE PUSH1 0x20 ADD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD PUSH1 0x0 KECCAK256 PUSH1 0x0 DUP3 DUP3 DUP3 SWAP1 SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND SUB SWAP3 POP PUSH2 0x100 EXP DUP2 SLOAD DUP2 PUSH1 0xFF MUL NOT AND SWAP1 DUP4 PUSH1 0xFF AND MUL OR SWAP1 SSTORE POP DUP2 PUSH20 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF AND PUSH2 0x8FC DUP3 PUSH1 0xFF AND SWAP1 DUP2 ISZERO MUL SWAP1 PUSH1 0x40 MLOAD PUSH1 0x0 PUSH1 0x40 MLOAD DUP1 DUP4 SUB DUP2 DUP6 DUP9 DUP9 CALL SWAP4 POP POP POP POP ISZERO DUP1 ISZERO PUSH2 0x3F9 JUMPI RETURNDATASIZE PUSH1 0x0 DUP1 RETURNDATACOPY RETURNDATASIZE PUSH1 0x0 REVERT JUMPDEST POP POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 MSTORE DUP1 PUSH1 0x0 MSTORE PUSH1 0x40 PUSH1 0x0 KECCAK256 PUSH1 0x0 SWAP2 POP SLOAD SWAP1 PUSH2 0x100 EXP SWAP1 DIV PUSH1 0xFF AND DUP2 JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 EXTCODESIZE 0xBA PUSH14 0x2516DD3A2C7043F61584000678E2 ADDRESS 0xD7 PUSH1 0x9F JUMP 0xCF 0x25 0xB7 PUSH5 0x99CF42633E PUSH5 0x64736F6C63 NUMBER STOP MOD 0xC STOP CALLER ",
+							"sourceMap": "57:630:0:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;145:214;;;:::i;:::-;;365:320;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;90:48;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;145:214;220:9;201:29;;:9;:29;194:37;;;;278:9;241:15;:27;257:10;241:27;;;;;;;;;;;;;;;;:47;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;341:9;305:15;:27;321:10;305:27;;;;;;;;;;;;;;;;;;;;;;;;;:46;;;;298:54;;;;145:214::o;365:320::-;455:15;:27;471:10;455:27;;;;;;;;;;;;;;;;;;;;;;;;;444:38;;:7;:38;;;;436:77;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;591:7;561:15;:27;577:10;561:27;;;;;;;;;;;;;;;;;;;;;;;;;:37;530:68;;:15;:27;546:10;530:27;;;;;;;;;;;;;;;;;;;;;;;;;:68;;;;523:76;;;;640:7;609:15;:27;625:10;609:27;;;;;;;;;;;;;;;;:38;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;657:3;:12;;:21;670:7;657:21;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;365:320;;:::o;90:48::-;;;;;;;;;;;;;;;;;;;;;;:::o"
+						},
+						"gasEstimates": {
+							"creation": {
+								"codeDepositCost": "221600",
+								"executionCost": "263",
+								"totalCost": "221863"
+							},
+							"external": {
+								"balanceReceived(address)": "1222",
+								"receiveMoney()": "22886",
+								"withdraw(address,uint8)": "infinite"
+							}
+						},
+						"legacyAssembly": {
+							".code": [
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH",
+									"source": 0,
+									"value": "80"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH",
+									"source": 0,
+									"value": "40"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "MSTORE",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "CALLVALUE",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "ISZERO",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH [tag]",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "JUMPI",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "REVERT",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "tag",
+									"source": 0,
+									"value": "1"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "JUMPDEST",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "POP",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH #[$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "DUP1",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH [$]",
+									"source": 0,
+									"value": "0000000000000000000000000000000000000000000000000000000000000000"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "CODECOPY",
+									"source": 0
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "PUSH",
+									"source": 0,
+									"value": "0"
+								},
+								{
+									"begin": 57,
+									"end": 687,
+									"name": "RETURN",
+									"source": 0
+								}
+							],
+							".data": {
+								"0": {
+									".auxdata": "a26469706673582212203bba6d2516dd3a2c7043f61584000678e230d7609f56cf25b76499cf42633e6464736f6c634300060c0033",
+									".code": [
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "80"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "CALLDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "1"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "CALLDATALOAD",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "E0"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "SHR",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "6D26EC18"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "CC5A02CB"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "3"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "D18A42E1"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "tag",
+											"source": 0,
+											"value": "1"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 57,
+											"end": 687,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "tag",
+											"source": 0,
+											"value": "2"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "5"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "6"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[in]"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "tag",
+											"source": 0,
+											"value": "5"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "STOP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "tag",
+											"source": 0,
+											"value": "3"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "7"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "tag",
+											"source": 0,
+											"value": "7"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "8"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "CALLDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "9"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "tag",
+											"source": 0,
+											"value": "9"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "CALLDATALOAD",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP3",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "CALLDATALOAD",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP3",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "10"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[in]"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "tag",
+											"source": 0,
+											"value": "8"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "STOP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "tag",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "11"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "tag",
+											"source": 0,
+											"value": "11"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "12"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "CALLDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "13"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "tag",
+											"source": 0,
+											"value": "13"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "CALLDATALOAD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP3",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "14"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[in]"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "tag",
+											"source": 0,
+											"value": "12"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "RETURN",
+											"source": 0
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "tag",
+											"source": 0,
+											"value": "6"
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 220,
+											"end": 229,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 201,
+											"end": 230,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 201,
+											"end": 230,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 201,
+											"end": 210,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 201,
+											"end": 230,
+											"name": "EQ",
+											"source": 0
+										},
+										{
+											"begin": 194,
+											"end": 231,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "16"
+										},
+										{
+											"begin": 194,
+											"end": 231,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 194,
+											"end": 231,
+											"name": "INVALID",
+											"source": 0
+										},
+										{
+											"begin": 194,
+											"end": 231,
+											"name": "tag",
+											"source": 0,
+											"value": "16"
+										},
+										{
+											"begin": 194,
+											"end": 231,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 278,
+											"end": 287,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 256,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 257,
+											"end": 267,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 268,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP3",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "NOT",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "DUP4",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "OR",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "SSTORE",
+											"source": 0
+										},
+										{
+											"begin": 241,
+											"end": 288,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 341,
+											"end": 350,
+											"name": "CALLVALUE",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 320,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 321,
+											"end": 331,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 305,
+											"end": 332,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 351,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 305,
+											"end": 351,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 351,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 305,
+											"end": 351,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 298,
+											"end": 352,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "17"
+										},
+										{
+											"begin": 298,
+											"end": 352,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 298,
+											"end": 352,
+											"name": "INVALID",
+											"source": 0
+										},
+										{
+											"begin": 298,
+											"end": 352,
+											"name": "tag",
+											"source": 0,
+											"value": "17"
+										},
+										{
+											"begin": 298,
+											"end": 352,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 145,
+											"end": 359,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[out]"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "tag",
+											"source": 0,
+											"value": "10"
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 470,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 471,
+											"end": 481,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 455,
+											"end": 482,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 444,
+											"end": 451,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "GT",
+											"source": 0
+										},
+										{
+											"begin": 444,
+											"end": 482,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "19"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "8C379A000000000000000000000000000000000000000000000000000000000"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "1A"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "4E6F7420456E6F7567682046756E64732C2061626F7274696E67000000000000"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "tag",
+											"source": 0,
+											"value": "19"
+										},
+										{
+											"begin": 436,
+											"end": 513,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 591,
+											"end": 598,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 576,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 577,
+											"end": 587,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 561,
+											"end": 588,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 561,
+											"end": 598,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 545,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 546,
+											"end": 556,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 530,
+											"end": 557,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "LT",
+											"source": 0
+										},
+										{
+											"begin": 530,
+											"end": 598,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 523,
+											"end": 599,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 523,
+											"end": 599,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 523,
+											"end": 599,
+											"name": "INVALID",
+											"source": 0
+										},
+										{
+											"begin": 523,
+											"end": 599,
+											"name": "tag",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 523,
+											"end": 599,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 640,
+											"end": 647,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 624,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 625,
+											"end": 635,
+											"name": "CALLER",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "ADD",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 636,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP3",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "NOT",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "DUP4",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "OR",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "SSTORE",
+											"source": 0
+										},
+										{
+											"begin": 609,
+											"end": 647,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 660,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 669,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+										},
+										{
+											"begin": 657,
+											"end": 669,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "8FC"
+										},
+										{
+											"begin": 670,
+											"end": 677,
+											"name": "DUP3",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "MUL",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "MLOAD",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP4",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "SUB",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP6",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP9",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP9",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "CALL",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "SWAP4",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "ISZERO",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH [tag]",
+											"source": 0,
+											"value": "22"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "JUMPI",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "RETURNDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "RETURNDATACOPY",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "RETURNDATASIZE",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "REVERT",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "tag",
+											"source": 0,
+											"value": "22"
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 657,
+											"end": 678,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 365,
+											"end": 685,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[out]"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "tag",
+											"source": 0,
+											"value": "14"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMPDEST",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "20"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "MSTORE",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "40"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "KECCAK256",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "0"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "POP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SLOAD",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "100"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "EXP",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "SWAP1",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DIV",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "PUSH",
+											"source": 0,
+											"value": "FF"
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "AND",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "DUP2",
+											"source": 0
+										},
+										{
+											"begin": 90,
+											"end": 138,
+											"name": "JUMP",
+											"source": 0,
+											"value": "[out]"
+										}
+									]
+								}
+							}
+						},
+						"methodIdentifiers": {
+							"balanceReceived(address)": "d18a42e1",
+							"receiveMoney()": "6d26ec18",
+							"withdraw(address,uint8)": "cc5a02cb"
+						}
+					},
+					"metadata": "{\"compiler\":{\"version\":\"0.6.12+commit.27d51765\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"balanceReceived\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"receiveMoney\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address payable\",\"name\":\"_to\",\"type\":\"address\"},{\"internalType\":\"uint8\",\"name\":\"_amount\",\"type\":\"uint8\"}],\"name\":\"withdraw\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/ExceptionExample.sol\":\"ExceptionExample\"},\"evmVersion\":\"istanbul\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":false,\"runs\":200},\"remappings\":[]},\"sources\":{\"contracts/ExceptionExample.sol\":{\"keccak256\":\"0x3997c2ec43e1fbadd416c8aeb36f08ba39ba4362ea3bb65bde3539b0b633bec6\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://be6a1c7cdbd586c009be6325a0807d8ee54b1f1c8aaed3daad358ffa1091d1fe\",\"dweb:/ipfs/Qme3F5nJAp47c28YX6md7CWvKeXTLeJ11GYTrsKXboMpC2\"]}},\"version\":1}",
+					"storageLayout": {
+						"storage": [
+							{
+								"astId": 5,
+								"contract": "contracts/ExceptionExample.sol:ExceptionExample",
+								"label": "balanceReceived",
+								"offset": 0,
+								"slot": "0",
+								"type": "t_mapping(t_address,t_uint8)"
+							}
+						],
+						"types": {
+							"t_address": {
+								"encoding": "inplace",
+								"label": "address",
+								"numberOfBytes": "20"
+							},
+							"t_mapping(t_address,t_uint8)": {
+								"encoding": "mapping",
+								"key": "t_address",
+								"label": "mapping(address => uint8)",
+								"numberOfBytes": "32",
+								"value": "t_uint8"
+							},
+							"t_uint8": {
+								"encoding": "inplace",
+								"label": "uint8",
+								"numberOfBytes": "1"
+							}
+						}
+					},
+					"userdoc": {
+						"kind": "user",
+						"methods": {},
+						"version": 1
+					}
+				}
+			}
+		},
+		"sources": {
+			"contracts/ExceptionExample.sol": {
+				"ast": {
+					"absolutePath": "contracts/ExceptionExample.sol",
+					"exportedSymbols": {
+						"ExceptionExample": [
+							90
+						]
+					},
+					"id": 91,
+					"license": "MIT",
+					"nodeType": "SourceUnit",
+					"nodes": [
+						{
+							"id": 1,
+							"literals": [
+								"solidity",
+								"0.6",
+								".12"
+							],
+							"nodeType": "PragmaDirective",
+							"src": "32:23:0"
+						},
+						{
+							"abstract": false,
+							"baseContracts": [],
+							"contractDependencies": [],
+							"contractKind": "contract",
+							"documentation": null,
+							"fullyImplemented": true,
+							"id": 90,
+							"linearizedBaseContracts": [
+								90
+							],
+							"name": "ExceptionExample",
+							"nodeType": "ContractDefinition",
+							"nodes": [
+								{
+									"constant": false,
+									"functionSelector": "d18a42e1",
+									"id": 5,
+									"mutability": "mutable",
+									"name": "balanceReceived",
+									"nodeType": "VariableDeclaration",
+									"overrides": null,
+									"scope": 90,
+									"src": "90:48:0",
+									"stateVariable": true,
+									"storageLocation": "default",
+									"typeDescriptions": {
+										"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+										"typeString": "mapping(address => uint8)"
+									},
+									"typeName": {
+										"id": 4,
+										"keyType": {
+											"id": 2,
+											"name": "address",
+											"nodeType": "ElementaryTypeName",
+											"src": "98:7:0",
+											"typeDescriptions": {
+												"typeIdentifier": "t_address",
+												"typeString": "address"
+											}
+										},
+										"nodeType": "Mapping",
+										"src": "90:25:0",
+										"typeDescriptions": {
+											"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+											"typeString": "mapping(address => uint8)"
+										},
+										"valueType": {
+											"id": 3,
+											"name": "uint8",
+											"nodeType": "ElementaryTypeName",
+											"src": "109:5:0",
+											"typeDescriptions": {
+												"typeIdentifier": "t_uint8",
+												"typeString": "uint8"
+											}
+										}
+									},
+									"value": null,
+									"visibility": "public"
+								},
+								{
+									"body": {
+										"id": 43,
+										"nodeType": "Block",
+										"src": "184:175:0",
+										"statements": [
+											{
+												"expression": {
+													"argumentTypes": null,
+													"arguments": [
+														{
+															"argumentTypes": null,
+															"commonType": {
+																"typeIdentifier": "t_uint256",
+																"typeString": "uint256"
+															},
+															"id": 16,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"leftExpression": {
+																"argumentTypes": null,
+																"expression": {
+																	"argumentTypes": null,
+																	"id": 9,
+																	"name": "msg",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": -15,
+																	"src": "201:3:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_magic_message",
+																		"typeString": "msg"
+																	}
+																},
+																"id": 10,
+																"isConstant": false,
+																"isLValue": false,
+																"isPure": false,
+																"lValueRequested": false,
+																"memberName": "value",
+																"nodeType": "MemberAccess",
+																"referencedDeclaration": null,
+																"src": "201:9:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint256",
+																	"typeString": "uint256"
+																}
+															},
+															"nodeType": "BinaryOperation",
+															"operator": "==",
+															"rightExpression": {
+																"argumentTypes": null,
+																"arguments": [
+																	{
+																		"argumentTypes": null,
+																		"expression": {
+																			"argumentTypes": null,
+																			"id": 13,
+																			"name": "msg",
+																			"nodeType": "Identifier",
+																			"overloadedDeclarations": [],
+																			"referencedDeclaration": -15,
+																			"src": "220:3:0",
+																			"typeDescriptions": {
+																				"typeIdentifier": "t_magic_message",
+																				"typeString": "msg"
+																			}
+																		},
+																		"id": 14,
+																		"isConstant": false,
+																		"isLValue": false,
+																		"isPure": false,
+																		"lValueRequested": false,
+																		"memberName": "value",
+																		"nodeType": "MemberAccess",
+																		"referencedDeclaration": null,
+																		"src": "220:9:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_uint256",
+																			"typeString": "uint256"
+																		}
+																	}
+																],
+																"expression": {
+																	"argumentTypes": [
+																		{
+																			"typeIdentifier": "t_uint256",
+																			"typeString": "uint256"
+																		}
+																	],
+																	"id": 12,
+																	"isConstant": false,
+																	"isLValue": false,
+																	"isPure": true,
+																	"lValueRequested": false,
+																	"nodeType": "ElementaryTypeNameExpression",
+																	"src": "214:5:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_type$_t_uint8_$",
+																		"typeString": "type(uint8)"
+																	},
+																	"typeName": {
+																		"id": 11,
+																		"name": "uint8",
+																		"nodeType": "ElementaryTypeName",
+																		"src": "214:5:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": null,
+																			"typeString": null
+																		}
+																	}
+																},
+																"id": 15,
+																"isConstant": false,
+																"isLValue": false,
+																"isPure": false,
+																"kind": "typeConversion",
+																"lValueRequested": false,
+																"names": [],
+																"nodeType": "FunctionCall",
+																"src": "214:16:0",
+																"tryCall": false,
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"src": "201:29:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														}
+													],
+													"expression": {
+														"argumentTypes": [
+															{
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														],
+														"id": 8,
+														"name": "assert",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [],
+														"referencedDeclaration": -3,
+														"src": "194:6:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_function_assert_pure$_t_bool_$returns$__$",
+															"typeString": "function (bool) pure"
+														}
+													},
+													"id": 17,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"kind": "functionCall",
+													"lValueRequested": false,
+													"names": [],
+													"nodeType": "FunctionCall",
+													"src": "194:37:0",
+													"tryCall": false,
+													"typeDescriptions": {
+														"typeIdentifier": "t_tuple$__$",
+														"typeString": "tuple()"
+													}
+												},
+												"id": 18,
+												"nodeType": "ExpressionStatement",
+												"src": "194:37:0"
+											},
+											{
+												"expression": {
+													"argumentTypes": null,
+													"id": 28,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"lValueRequested": false,
+													"leftHandSide": {
+														"argumentTypes": null,
+														"baseExpression": {
+															"argumentTypes": null,
+															"id": 19,
+															"name": "balanceReceived",
+															"nodeType": "Identifier",
+															"overloadedDeclarations": [],
+															"referencedDeclaration": 5,
+															"src": "241:15:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																"typeString": "mapping(address => uint8)"
+															}
+														},
+														"id": 22,
+														"indexExpression": {
+															"argumentTypes": null,
+															"expression": {
+																"argumentTypes": null,
+																"id": 20,
+																"name": "msg",
+																"nodeType": "Identifier",
+																"overloadedDeclarations": [],
+																"referencedDeclaration": -15,
+																"src": "257:3:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_magic_message",
+																	"typeString": "msg"
+																}
+															},
+															"id": 21,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"memberName": "sender",
+															"nodeType": "MemberAccess",
+															"referencedDeclaration": null,
+															"src": "257:10:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_address_payable",
+																"typeString": "address payable"
+															}
+														},
+														"isConstant": false,
+														"isLValue": true,
+														"isPure": false,
+														"lValueRequested": true,
+														"nodeType": "IndexAccess",
+														"src": "241:27:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint8",
+															"typeString": "uint8"
+														}
+													},
+													"nodeType": "Assignment",
+													"operator": "+=",
+													"rightHandSide": {
+														"argumentTypes": null,
+														"arguments": [
+															{
+																"argumentTypes": null,
+																"expression": {
+																	"argumentTypes": null,
+																	"id": 25,
+																	"name": "msg",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": -15,
+																	"src": "278:3:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_magic_message",
+																		"typeString": "msg"
+																	}
+																},
+																"id": 26,
+																"isConstant": false,
+																"isLValue": false,
+																"isPure": false,
+																"lValueRequested": false,
+																"memberName": "value",
+																"nodeType": "MemberAccess",
+																"referencedDeclaration": null,
+																"src": "278:9:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint256",
+																	"typeString": "uint256"
+																}
+															}
+														],
+														"expression": {
+															"argumentTypes": [
+																{
+																	"typeIdentifier": "t_uint256",
+																	"typeString": "uint256"
+																}
+															],
+															"id": 24,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": true,
+															"lValueRequested": false,
+															"nodeType": "ElementaryTypeNameExpression",
+															"src": "272:5:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_type$_t_uint8_$",
+																"typeString": "type(uint8)"
+															},
+															"typeName": {
+																"id": 23,
+																"name": "uint8",
+																"nodeType": "ElementaryTypeName",
+																"src": "272:5:0",
+																"typeDescriptions": {
+																	"typeIdentifier": null,
+																	"typeString": null
+																}
+															}
+														},
+														"id": 27,
+														"isConstant": false,
+														"isLValue": false,
+														"isPure": false,
+														"kind": "typeConversion",
+														"lValueRequested": false,
+														"names": [],
+														"nodeType": "FunctionCall",
+														"src": "272:16:0",
+														"tryCall": false,
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint8",
+															"typeString": "uint8"
+														}
+													},
+													"src": "241:47:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint8",
+														"typeString": "uint8"
+													}
+												},
+												"id": 29,
+												"nodeType": "ExpressionStatement",
+												"src": "241:47:0"
+											},
+											{
+												"expression": {
+													"argumentTypes": null,
+													"arguments": [
+														{
+															"argumentTypes": null,
+															"commonType": {
+																"typeIdentifier": "t_uint256",
+																"typeString": "uint256"
+															},
+															"id": 40,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"leftExpression": {
+																"argumentTypes": null,
+																"baseExpression": {
+																	"argumentTypes": null,
+																	"id": 31,
+																	"name": "balanceReceived",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": 5,
+																	"src": "305:15:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																		"typeString": "mapping(address => uint8)"
+																	}
+																},
+																"id": 34,
+																"indexExpression": {
+																	"argumentTypes": null,
+																	"expression": {
+																		"argumentTypes": null,
+																		"id": 32,
+																		"name": "msg",
+																		"nodeType": "Identifier",
+																		"overloadedDeclarations": [],
+																		"referencedDeclaration": -15,
+																		"src": "321:3:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_magic_message",
+																			"typeString": "msg"
+																		}
+																	},
+																	"id": 33,
+																	"isConstant": false,
+																	"isLValue": false,
+																	"isPure": false,
+																	"lValueRequested": false,
+																	"memberName": "sender",
+																	"nodeType": "MemberAccess",
+																	"referencedDeclaration": null,
+																	"src": "321:10:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_address_payable",
+																		"typeString": "address payable"
+																	}
+																},
+																"isConstant": false,
+																"isLValue": true,
+																"isPure": false,
+																"lValueRequested": false,
+																"nodeType": "IndexAccess",
+																"src": "305:27:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"nodeType": "BinaryOperation",
+															"operator": ">=",
+															"rightExpression": {
+																"argumentTypes": null,
+																"arguments": [
+																	{
+																		"argumentTypes": null,
+																		"expression": {
+																			"argumentTypes": null,
+																			"id": 37,
+																			"name": "msg",
+																			"nodeType": "Identifier",
+																			"overloadedDeclarations": [],
+																			"referencedDeclaration": -15,
+																			"src": "341:3:0",
+																			"typeDescriptions": {
+																				"typeIdentifier": "t_magic_message",
+																				"typeString": "msg"
+																			}
+																		},
+																		"id": 38,
+																		"isConstant": false,
+																		"isLValue": false,
+																		"isPure": false,
+																		"lValueRequested": false,
+																		"memberName": "value",
+																		"nodeType": "MemberAccess",
+																		"referencedDeclaration": null,
+																		"src": "341:9:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_uint256",
+																			"typeString": "uint256"
+																		}
+																	}
+																],
+																"expression": {
+																	"argumentTypes": [
+																		{
+																			"typeIdentifier": "t_uint256",
+																			"typeString": "uint256"
+																		}
+																	],
+																	"id": 36,
+																	"isConstant": false,
+																	"isLValue": false,
+																	"isPure": true,
+																	"lValueRequested": false,
+																	"nodeType": "ElementaryTypeNameExpression",
+																	"src": "336:4:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_type$_t_uint256_$",
+																		"typeString": "type(uint256)"
+																	},
+																	"typeName": {
+																		"id": 35,
+																		"name": "uint",
+																		"nodeType": "ElementaryTypeName",
+																		"src": "336:4:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": null,
+																			"typeString": null
+																		}
+																	}
+																},
+																"id": 39,
+																"isConstant": false,
+																"isLValue": false,
+																"isPure": false,
+																"kind": "typeConversion",
+																"lValueRequested": false,
+																"names": [],
+																"nodeType": "FunctionCall",
+																"src": "336:15:0",
+																"tryCall": false,
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint256",
+																	"typeString": "uint256"
+																}
+															},
+															"src": "305:46:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														}
+													],
+													"expression": {
+														"argumentTypes": [
+															{
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														],
+														"id": 30,
+														"name": "assert",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [],
+														"referencedDeclaration": -3,
+														"src": "298:6:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_function_assert_pure$_t_bool_$returns$__$",
+															"typeString": "function (bool) pure"
+														}
+													},
+													"id": 41,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"kind": "functionCall",
+													"lValueRequested": false,
+													"names": [],
+													"nodeType": "FunctionCall",
+													"src": "298:54:0",
+													"tryCall": false,
+													"typeDescriptions": {
+														"typeIdentifier": "t_tuple$__$",
+														"typeString": "tuple()"
+													}
+												},
+												"id": 42,
+												"nodeType": "ExpressionStatement",
+												"src": "298:54:0"
+											}
+										]
+									},
+									"documentation": null,
+									"functionSelector": "6d26ec18",
+									"id": 44,
+									"implemented": true,
+									"kind": "function",
+									"modifiers": [],
+									"name": "receiveMoney",
+									"nodeType": "FunctionDefinition",
+									"overrides": null,
+									"parameters": {
+										"id": 6,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "166:2:0"
+									},
+									"returnParameters": {
+										"id": 7,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "184:0:0"
+									},
+									"scope": 90,
+									"src": "145:214:0",
+									"stateMutability": "payable",
+									"virtual": false,
+									"visibility": "public"
+								},
+								{
+									"body": {
+										"id": 88,
+										"nodeType": "Block",
+										"src": "426:259:0",
+										"statements": [
+											{
+												"expression": {
+													"argumentTypes": null,
+													"arguments": [
+														{
+															"argumentTypes": null,
+															"commonType": {
+																"typeIdentifier": "t_uint8",
+																"typeString": "uint8"
+															},
+															"id": 57,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"leftExpression": {
+																"argumentTypes": null,
+																"id": 52,
+																"name": "_amount",
+																"nodeType": "Identifier",
+																"overloadedDeclarations": [],
+																"referencedDeclaration": 48,
+																"src": "444:7:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"nodeType": "BinaryOperation",
+															"operator": "<=",
+															"rightExpression": {
+																"argumentTypes": null,
+																"baseExpression": {
+																	"argumentTypes": null,
+																	"id": 53,
+																	"name": "balanceReceived",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": 5,
+																	"src": "455:15:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																		"typeString": "mapping(address => uint8)"
+																	}
+																},
+																"id": 56,
+																"indexExpression": {
+																	"argumentTypes": null,
+																	"expression": {
+																		"argumentTypes": null,
+																		"id": 54,
+																		"name": "msg",
+																		"nodeType": "Identifier",
+																		"overloadedDeclarations": [],
+																		"referencedDeclaration": -15,
+																		"src": "471:3:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_magic_message",
+																			"typeString": "msg"
+																		}
+																	},
+																	"id": 55,
+																	"isConstant": false,
+																	"isLValue": false,
+																	"isPure": false,
+																	"lValueRequested": false,
+																	"memberName": "sender",
+																	"nodeType": "MemberAccess",
+																	"referencedDeclaration": null,
+																	"src": "471:10:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_address_payable",
+																		"typeString": "address payable"
+																	}
+																},
+																"isConstant": false,
+																"isLValue": true,
+																"isPure": false,
+																"lValueRequested": false,
+																"nodeType": "IndexAccess",
+																"src": "455:27:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"src": "444:38:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														},
+														{
+															"argumentTypes": null,
+															"hexValue": "4e6f7420456e6f7567682046756e64732c2061626f7274696e67",
+															"id": 58,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": true,
+															"kind": "string",
+															"lValueRequested": false,
+															"nodeType": "Literal",
+															"src": "484:28:0",
+															"subdenomination": null,
+															"typeDescriptions": {
+																"typeIdentifier": "t_stringliteral_6f2fbb422158b9c9e2fcb796cc4e0e3f306018d47a95a6ec70bd4666c5998143",
+																"typeString": "literal_string \"Not Enough Funds, aborting\""
+															},
+															"value": "Not Enough Funds, aborting"
+														}
+													],
+													"expression": {
+														"argumentTypes": [
+															{
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															},
+															{
+																"typeIdentifier": "t_stringliteral_6f2fbb422158b9c9e2fcb796cc4e0e3f306018d47a95a6ec70bd4666c5998143",
+																"typeString": "literal_string \"Not Enough Funds, aborting\""
+															}
+														],
+														"id": 51,
+														"name": "require",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [
+															-18,
+															-18
+														],
+														"referencedDeclaration": -18,
+														"src": "436:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+															"typeString": "function (bool,string memory) pure"
+														}
+													},
+													"id": 59,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"kind": "functionCall",
+													"lValueRequested": false,
+													"names": [],
+													"nodeType": "FunctionCall",
+													"src": "436:77:0",
+													"tryCall": false,
+													"typeDescriptions": {
+														"typeIdentifier": "t_tuple$__$",
+														"typeString": "tuple()"
+													}
+												},
+												"id": 60,
+												"nodeType": "ExpressionStatement",
+												"src": "436:77:0"
+											},
+											{
+												"expression": {
+													"argumentTypes": null,
+													"arguments": [
+														{
+															"argumentTypes": null,
+															"commonType": {
+																"typeIdentifier": "t_uint8",
+																"typeString": "uint8"
+															},
+															"id": 72,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"leftExpression": {
+																"argumentTypes": null,
+																"baseExpression": {
+																	"argumentTypes": null,
+																	"id": 62,
+																	"name": "balanceReceived",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": 5,
+																	"src": "530:15:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																		"typeString": "mapping(address => uint8)"
+																	}
+																},
+																"id": 65,
+																"indexExpression": {
+																	"argumentTypes": null,
+																	"expression": {
+																		"argumentTypes": null,
+																		"id": 63,
+																		"name": "msg",
+																		"nodeType": "Identifier",
+																		"overloadedDeclarations": [],
+																		"referencedDeclaration": -15,
+																		"src": "546:3:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_magic_message",
+																			"typeString": "msg"
+																		}
+																	},
+																	"id": 64,
+																	"isConstant": false,
+																	"isLValue": false,
+																	"isPure": false,
+																	"lValueRequested": false,
+																	"memberName": "sender",
+																	"nodeType": "MemberAccess",
+																	"referencedDeclaration": null,
+																	"src": "546:10:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_address_payable",
+																		"typeString": "address payable"
+																	}
+																},
+																"isConstant": false,
+																"isLValue": true,
+																"isPure": false,
+																"lValueRequested": false,
+																"nodeType": "IndexAccess",
+																"src": "530:27:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"nodeType": "BinaryOperation",
+															"operator": ">=",
+															"rightExpression": {
+																"argumentTypes": null,
+																"commonType": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																},
+																"id": 71,
+																"isConstant": false,
+																"isLValue": false,
+																"isPure": false,
+																"lValueRequested": false,
+																"leftExpression": {
+																	"argumentTypes": null,
+																	"baseExpression": {
+																		"argumentTypes": null,
+																		"id": 66,
+																		"name": "balanceReceived",
+																		"nodeType": "Identifier",
+																		"overloadedDeclarations": [],
+																		"referencedDeclaration": 5,
+																		"src": "561:15:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																			"typeString": "mapping(address => uint8)"
+																		}
+																	},
+																	"id": 69,
+																	"indexExpression": {
+																		"argumentTypes": null,
+																		"expression": {
+																			"argumentTypes": null,
+																			"id": 67,
+																			"name": "msg",
+																			"nodeType": "Identifier",
+																			"overloadedDeclarations": [],
+																			"referencedDeclaration": -15,
+																			"src": "577:3:0",
+																			"typeDescriptions": {
+																				"typeIdentifier": "t_magic_message",
+																				"typeString": "msg"
+																			}
+																		},
+																		"id": 68,
+																		"isConstant": false,
+																		"isLValue": false,
+																		"isPure": false,
+																		"lValueRequested": false,
+																		"memberName": "sender",
+																		"nodeType": "MemberAccess",
+																		"referencedDeclaration": null,
+																		"src": "577:10:0",
+																		"typeDescriptions": {
+																			"typeIdentifier": "t_address_payable",
+																			"typeString": "address payable"
+																		}
+																	},
+																	"isConstant": false,
+																	"isLValue": true,
+																	"isPure": false,
+																	"lValueRequested": false,
+																	"nodeType": "IndexAccess",
+																	"src": "561:27:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_uint8",
+																		"typeString": "uint8"
+																	}
+																},
+																"nodeType": "BinaryOperation",
+																"operator": "-",
+																"rightExpression": {
+																	"argumentTypes": null,
+																	"id": 70,
+																	"name": "_amount",
+																	"nodeType": "Identifier",
+																	"overloadedDeclarations": [],
+																	"referencedDeclaration": 48,
+																	"src": "591:7:0",
+																	"typeDescriptions": {
+																		"typeIdentifier": "t_uint8",
+																		"typeString": "uint8"
+																	}
+																},
+																"src": "561:37:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_uint8",
+																	"typeString": "uint8"
+																}
+															},
+															"src": "530:68:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														}
+													],
+													"expression": {
+														"argumentTypes": [
+															{
+																"typeIdentifier": "t_bool",
+																"typeString": "bool"
+															}
+														],
+														"id": 61,
+														"name": "assert",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [],
+														"referencedDeclaration": -3,
+														"src": "523:6:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_function_assert_pure$_t_bool_$returns$__$",
+															"typeString": "function (bool) pure"
+														}
+													},
+													"id": 73,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"kind": "functionCall",
+													"lValueRequested": false,
+													"names": [],
+													"nodeType": "FunctionCall",
+													"src": "523:76:0",
+													"tryCall": false,
+													"typeDescriptions": {
+														"typeIdentifier": "t_tuple$__$",
+														"typeString": "tuple()"
+													}
+												},
+												"id": 74,
+												"nodeType": "ExpressionStatement",
+												"src": "523:76:0"
+											},
+											{
+												"expression": {
+													"argumentTypes": null,
+													"id": 80,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"lValueRequested": false,
+													"leftHandSide": {
+														"argumentTypes": null,
+														"baseExpression": {
+															"argumentTypes": null,
+															"id": 75,
+															"name": "balanceReceived",
+															"nodeType": "Identifier",
+															"overloadedDeclarations": [],
+															"referencedDeclaration": 5,
+															"src": "609:15:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_mapping$_t_address_$_t_uint8_$",
+																"typeString": "mapping(address => uint8)"
+															}
+														},
+														"id": 78,
+														"indexExpression": {
+															"argumentTypes": null,
+															"expression": {
+																"argumentTypes": null,
+																"id": 76,
+																"name": "msg",
+																"nodeType": "Identifier",
+																"overloadedDeclarations": [],
+																"referencedDeclaration": -15,
+																"src": "625:3:0",
+																"typeDescriptions": {
+																	"typeIdentifier": "t_magic_message",
+																	"typeString": "msg"
+																}
+															},
+															"id": 77,
+															"isConstant": false,
+															"isLValue": false,
+															"isPure": false,
+															"lValueRequested": false,
+															"memberName": "sender",
+															"nodeType": "MemberAccess",
+															"referencedDeclaration": null,
+															"src": "625:10:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_address_payable",
+																"typeString": "address payable"
+															}
+														},
+														"isConstant": false,
+														"isLValue": true,
+														"isPure": false,
+														"lValueRequested": true,
+														"nodeType": "IndexAccess",
+														"src": "609:27:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint8",
+															"typeString": "uint8"
+														}
+													},
+													"nodeType": "Assignment",
+													"operator": "-=",
+													"rightHandSide": {
+														"argumentTypes": null,
+														"id": 79,
+														"name": "_amount",
+														"nodeType": "Identifier",
+														"overloadedDeclarations": [],
+														"referencedDeclaration": 48,
+														"src": "640:7:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_uint8",
+															"typeString": "uint8"
+														}
+													},
+													"src": "609:38:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint8",
+														"typeString": "uint8"
+													}
+												},
+												"id": 81,
+												"nodeType": "ExpressionStatement",
+												"src": "609:38:0"
+											},
+											{
+												"expression": {
+													"argumentTypes": null,
+													"arguments": [
+														{
+															"argumentTypes": null,
+															"id": 85,
+															"name": "_amount",
+															"nodeType": "Identifier",
+															"overloadedDeclarations": [],
+															"referencedDeclaration": 48,
+															"src": "670:7:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_uint8",
+																"typeString": "uint8"
+															}
+														}
+													],
+													"expression": {
+														"argumentTypes": [
+															{
+																"typeIdentifier": "t_uint8",
+																"typeString": "uint8"
+															}
+														],
+														"expression": {
+															"argumentTypes": null,
+															"id": 82,
+															"name": "_to",
+															"nodeType": "Identifier",
+															"overloadedDeclarations": [],
+															"referencedDeclaration": 46,
+															"src": "657:3:0",
+															"typeDescriptions": {
+																"typeIdentifier": "t_address_payable",
+																"typeString": "address payable"
+															}
+														},
+														"id": 84,
+														"isConstant": false,
+														"isLValue": false,
+														"isPure": false,
+														"lValueRequested": false,
+														"memberName": "transfer",
+														"nodeType": "MemberAccess",
+														"referencedDeclaration": null,
+														"src": "657:12:0",
+														"typeDescriptions": {
+															"typeIdentifier": "t_function_transfer_nonpayable$_t_uint256_$returns$__$",
+															"typeString": "function (uint256)"
+														}
+													},
+													"id": 86,
+													"isConstant": false,
+													"isLValue": false,
+													"isPure": false,
+													"kind": "functionCall",
+													"lValueRequested": false,
+													"names": [],
+													"nodeType": "FunctionCall",
+													"src": "657:21:0",
+													"tryCall": false,
+													"typeDescriptions": {
+														"typeIdentifier": "t_tuple$__$",
+														"typeString": "tuple()"
+													}
+												},
+												"id": 87,
+												"nodeType": "ExpressionStatement",
+												"src": "657:21:0"
+											}
+										]
+									},
+									"documentation": null,
+									"functionSelector": "cc5a02cb",
+									"id": 89,
+									"implemented": true,
+									"kind": "function",
+									"modifiers": [],
+									"name": "withdraw",
+									"nodeType": "FunctionDefinition",
+									"overrides": null,
+									"parameters": {
+										"id": 49,
+										"nodeType": "ParameterList",
+										"parameters": [
+											{
+												"constant": false,
+												"id": 46,
+												"mutability": "mutable",
+												"name": "_to",
+												"nodeType": "VariableDeclaration",
+												"overrides": null,
+												"scope": 89,
+												"src": "383:19:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_address_payable",
+													"typeString": "address payable"
+												},
+												"typeName": {
+													"id": 45,
+													"name": "address",
+													"nodeType": "ElementaryTypeName",
+													"src": "383:15:0",
+													"stateMutability": "payable",
+													"typeDescriptions": {
+														"typeIdentifier": "t_address_payable",
+														"typeString": "address payable"
+													}
+												},
+												"value": null,
+												"visibility": "internal"
+											},
+											{
+												"constant": false,
+												"id": 48,
+												"mutability": "mutable",
+												"name": "_amount",
+												"nodeType": "VariableDeclaration",
+												"overrides": null,
+												"scope": 89,
+												"src": "404:13:0",
+												"stateVariable": false,
+												"storageLocation": "default",
+												"typeDescriptions": {
+													"typeIdentifier": "t_uint8",
+													"typeString": "uint8"
+												},
+												"typeName": {
+													"id": 47,
+													"name": "uint8",
+													"nodeType": "ElementaryTypeName",
+													"src": "404:5:0",
+													"typeDescriptions": {
+														"typeIdentifier": "t_uint8",
+														"typeString": "uint8"
+													}
+												},
+												"value": null,
+												"visibility": "internal"
+											}
+										],
+										"src": "382:36:0"
+									},
+									"returnParameters": {
+										"id": 50,
+										"nodeType": "ParameterList",
+										"parameters": [],
+										"src": "426:0:0"
+									},
+									"scope": 90,
+									"src": "365:320:0",
+									"stateMutability": "nonpayable",
+									"virtual": false,
+									"visibility": "public"
+								}
+							],
+							"scope": 91,
+							"src": "57:630:0"
+						}
+					],
+					"src": "32:655:0"
+				},
+				"id": 0
+			}
+		}
+	}
+}
